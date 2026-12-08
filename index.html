@@ -17,7 +17,7 @@
    overlapping white panels, floating pill tab bar. Accent: Oman flag red, used sparingly. */
 :root{
   --bg:#eef2f1; --surface:#ffffff; --surface-2:#f6f8f7; --ink:#0f1f1c; --muted:#62736e; --line:#dfe6e3;
-  --brand:#0b4f45; --brand-2:#0e6b5c; --brand-soft:#e1efeb; --red:#c8102e; --red-soft:#fbe7ea; --gold:#c9973a; --gold-soft:#f7eedb;
+  --brand:#0b4f45; --brand-2:#0e6b5c; --brand-soft:#e1efeb; --brand-fg:#0e6b5c; --red:#c8102e; --red-soft:#fbe7ea; --gold:#c9973a; --gold-soft:#f7eedb;
   --shadow:0 1px 2px rgba(11,40,35,.06),0 8px 24px rgba(11,40,35,.08);
   --f-display:"Noto Nastaliq Urdu",serif;
   --f-ui:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;
@@ -25,11 +25,11 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0b1312; --surface:#141f1d; --surface-2:#1a2725; --ink:#e8f0ee; --muted:#93a6a0; --line:#25332f;
-  --brand:#0a3d36; --brand-2:#0d5449; --brand-soft:#173a33; --red:#ff5a6e; --red-soft:#3a1c22; --gold:#e0b45e; --gold-soft:#3a2f1a;
+  --brand:#0a3d36; --brand-2:#0d5449; --brand-soft:#173a33; --brand-fg:#e8f0ee; --red:#ff5a6e; --red-soft:#3a1c22; --gold:#e0b45e; --gold-soft:#3a2f1a;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0b1312; --surface:#141f1d; --surface-2:#1a2725; --ink:#e8f0ee; --muted:#93a6a0; --line:#25332f;
-  --brand:#0a3d36; --brand-2:#0d5449; --brand-soft:#173a33; --red:#ff5a6e; --red-soft:#3a1c22; --gold:#e0b45e; --gold-soft:#3a2f1a;
+  --brand:#0a3d36; --brand-2:#0d5449; --brand-soft:#173a33; --brand-fg:#e8f0ee; --red:#ff5a6e; --red-soft:#3a1c22; --gold:#e0b45e; --gold-soft:#3a2f1a;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -82,10 +82,7 @@ main{position:relative;margin-top:-44px}
 .rate-hero .lbl{font-size:12.5px;color:var(--muted)}
 .rate-hero .big{white-space:nowrap;font-family:var(--f-num);font-weight:800;font-size:24px;letter-spacing:-.5px;direction:ltr;line-height:1.2}
 .rate-hero .big small{font-size:14px;font-weight:600;color:var(--muted);margin-inline-start:4px}
-.pillbtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand-2);font-weight:700;font-size:13px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
-:root:not([data-theme="light"]) .pillbtn{color:var(--ink)}
-@media (prefers-color-scheme:light){.pillbtn{color:var(--brand-2)}}
-:root[data-theme="light"] .pillbtn{color:var(--brand-2)}
+.pillbtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand-fg);font-weight:700;font-size:13px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
 
 /* feature grid */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -93,12 +90,9 @@ main{position:relative;margin-top:-44px}
 .feat:hover{transform:translateY(-2px)}
 .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
 .ico svg{width:22px;height:22px}
-.ico.g{background:var(--brand-soft)} .ico.g svg{fill:var(--brand-2)}
+.ico.g{background:var(--brand-soft)} .ico.g svg{fill:var(--brand-fg)}
 .ico.r{background:var(--red-soft)} .ico.r svg{fill:var(--red)}
 .ico.y{background:var(--gold-soft)} .ico.y svg{fill:var(--gold)}
-:root:not([data-theme="light"]) .ico.g svg{fill:var(--ink)}
-@media (prefers-color-scheme:light){.ico.g svg{fill:var(--brand-2)}}
-:root[data-theme="light"] .ico.g svg{fill:var(--brand-2)}
 .feat b{display:block;font-size:15.5px;font-weight:700;line-height:1.5}
 .feat span{font-size:12.5px;color:var(--muted);line-height:1.6}
 
@@ -117,6 +111,12 @@ main{position:relative;margin-top:-44px}
 .btn.block{width:100%}
 .btn.sm{min-height:38px;padding:0 14px;font-size:13px;border-radius:12px}
 
+/* video player */
+.player{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vid-head h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
 /* list rows */
 .list{display:flex;flex-direction:column}
 .li{display:flex;align-items:center;gap:12px;padding:12px 2px;text-decoration:none;border-bottom:1px solid var(--line)}
@@ -179,10 +179,7 @@ details ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column
   display:grid;grid-template-columns:repeat(5,1fr);padding:6px}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:16px;text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.4}
 .tabbar svg{width:22px;height:22px;fill:currentColor}
-.tabbar a[aria-current="page"]{background:var(--brand-soft);color:var(--brand-2)}
-:root:not([data-theme="light"]) .tabbar a[aria-current="page"]{color:var(--ink)}
-@media (prefers-color-scheme:light){.tabbar a[aria-current="page"]{color:var(--brand-2)}}
-:root[data-theme="light"] .tabbar a[aria-current="page"]{color:var(--brand-2)}
+.tabbar a[aria-current="page"]{background:var(--brand-soft);color:var(--brand-fg)}
 .foot{text-align:center;font-size:12px;color:var(--muted);padding-top:8px}
 @media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:rise .28s ease-out}@keyframes rise{from{transform:translateY(8px)}to{transform:none}}}
 @media (prefers-reduced-motion:reduce){.feat{transition:none}}
@@ -234,6 +231,12 @@ details ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column
     <a class="feat" href="#info"><div class="ico g"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg></div><div><b>رہنمائی</b><span>ویزا اور لیبر قوانین</span></div></a>
   </div>
 
+  <div class="panel">
+    <div class="vid-head"><h2><span class="live-dot"></span>تازہ ویڈیوز</h2><a class="pillbtn" href="#videos">سب دیکھیں</a></div>
+    <div class="player"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UURXz1gb9m-6W08Oednow5VQ&amp;rel=0" title="Tech With Urdu کی تازہ ویڈیوز" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="muted">نئی ویڈیو یوٹیوب پر آتے ہی یہاں خود شامل ہو جاتی ہے۔ اگلی ویڈیو کے لیے پلیئر میں فہرست کا نشان دبائیں۔</p>
+  </div>
+
   <a class="yt" href="https://www.youtube.com/@techwithurdu?sub_confirmation=1" target="_blank" rel="noopener">
     <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     <div><b>چینل سبسکرائب کریں</b><small>نئی ویڈیو کی اطلاع سب سے پہلے پائیں</small></div>
@@ -253,6 +256,11 @@ details ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column
 
 <!-- VIDEOS -->
 <section class="view" id="v-videos" hidden>
+  <div class="panel">
+    <div class="vid-head"><h2><span class="live-dot"></span>تازہ ویڈیوز</h2></div>
+    <div class="player"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UURXz1gb9m-6W08Oednow5VQ&amp;rel=0" title="Tech With Urdu کی تازہ ویڈیوز" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  </div>
+  <div class="sec-title"><h2>موضوع کے حساب سے</h2></div>
   <div class="panel" style="padding-block:6px"><div class="list" id="cats"></div></div>
   <a class="btn red block" href="https://www.youtube.com/@techwithurdu/videos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>تمام ویڈیوز دیکھیں</a>
 </section>
