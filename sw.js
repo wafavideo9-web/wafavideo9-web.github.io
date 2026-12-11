@@ -1,10 +1,16 @@
-const CACHE = "twu-v1";
+// Tech With Urdu: offline support + new video notifications
+const CACHE = "twu-v2";
+const STATE = "twu-state";
 const SHELL = ["./", "index.html", "privacy.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const CHANNEL_ID = "UCRXz1gb9m-6W08Oednow5VQ";
+const FEED = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID);
+const FIVE_DAYS = 5 * 24 * 60 * 60 * 1000;
+
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("twu-v") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const req = e.request;
@@ -21,4 +27,51 @@ self.addEventListener("fetch", e => {
       return hit || net;
     }));
   }
+});
+
+// ---- notifications ----
+async function getState() {
+  const c = await caches.open(STATE); const r = await c.match("state");
+  return r ? r.json() : {};
+}
+async function setState(o) {
+  const c = await caches.open(STATE); await c.put("state", new Response(JSON.stringify(o)));
+}
+function clean(t) {
+  return String(t || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+}
+async function checkVideos() {
+  if (self.Notification && Notification.permission !== "granted") return;
+  const st = await getState();
+  const now = Date.now();
+  let latest = null;
+  try {
+    const j = await (await fetch(FEED)).json();
+    const it = j.items && j.items[0];
+    const m = it && (it.link || "").match(/[?&]v=([\w-]{11})/);
+    if (m) latest = { id: m[1], title: clean(it.title) };
+  } catch (e) {}
+  if (latest && st.lastId && latest.id !== st.lastId) {
+    await self.registration.showNotification("New video on Tech With Urdu", {
+      body: latest.title, icon: "icon-192.png", badge: "icon-192.png",
+      data: "https://www.youtube.com/watch?v=" + latest.id, tag: "twu-new"
+    });
+    st.lastNotify = now;
+  } else if (st.lastNotify && now - st.lastNotify > FIVE_DAYS) {
+    await self.registration.showNotification("Tech With Urdu", {
+      body: "Catch up on the latest Oman updates and videos.", icon: "icon-192.png", badge: "icon-192.png",
+      data: "./", tag: "twu-remind"
+    });
+    st.lastNotify = now;
+  }
+  if (latest) st.lastId = latest.id;
+  if (!st.lastNotify) st.lastNotify = now;
+  await setState(st);
+}
+self.addEventListener("periodicsync", e => { if (e.tag === "twu-check") e.waitUntil(checkVideos()); });
+self.addEventListener("message", e => { if (e.data === "check") e.waitUntil(checkVideos()); });
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const target = e.notification.data || "./";
+  e.waitUntil(clients.openWindow(target));
 });
