@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tech With Urdu</title>
+<meta name="description" content="Oman news, visa check, OMR to PKR calculator and useful information, in Urdu.">
+<meta name="theme-color" content="#0b4f45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: phone-first app shell (max 520px), RTL. Deep Gulf-teal header band with an Omani star-lattice pattern,
+   overlapping white panels, floating pill tab bar. Accent: Oman flag red, used sparingly. */
+:root{
+  --bg:#eef2f1; --surface:#ffffff; --surface-2:#f6f8f7; --ink:#0f1f1c; --muted:#62736e; --line:#dfe6e3;
+  --brand:#0b4f45; --brand-2:#0e6b5c; --brand-soft:#e1efeb; --brand-fg:#0e6b5c; --red:#c8102e; --red-soft:#fbe7ea; --gold:#c9973a; --gold-soft:#f7eedb;
+  --shadow:0 1px 2px rgba(11,40,35,.06),0 8px 24px rgba(11,40,35,.08);
+  --f-display:"Inter",system-ui,sans-serif;
+  --f-ui:"Inter",system-ui,"Segoe UI",Roboto,sans-serif;
+  --f-num:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1312; --surface:#141f1d; --surface-2:#1a2725; --ink:#e8f0ee; --muted:#93a6a0; --line:#25332f;
+  --brand:#0a3d36; --brand-2:#0d5449; --brand-soft:#173a33; --brand-fg:#e8f0ee; --red:#ff5a6e; --red-soft:#3a1c22; --gold:#e0b45e; --gold-soft:#3a2f1a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1312; --surface:#141f1d; --surface-2:#1a2725; --ink:#e8f0ee; --muted:#93a6a0; --line:#25332f;
+  --brand:#0a3d36; --brand-2:#0d5449; --brand-soft:#173a33; --brand-fg:#e8f0ee; --red:#ff5a6e; --red-soft:#3a1c22; --gold:#e0b45e; --gold-soft:#3a2f1a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55;direction:ltr;padding-block:0 110px}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:520px;margin:0 auto}
+svg{flex:none}
+
+/* ---------- header band ---------- */
+.band{position:relative;background:linear-gradient(160deg,var(--brand-2),var(--brand) 70%);color:#fff;overflow:hidden;
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:64px}
+.band::before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");}
+.band::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--red) 0 33%,#fff 33% 66%,#2e8b57 66%);opacity:.9}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.mark span{font-family:var(--f-num);font-weight:800;font-size:13px;color:var(--brand);letter-spacing:.3px}
+.mark i{display:block;width:6px;height:6px;border-radius:50%;background:#c8102e;margin:0 auto -2px}
+.brand b{display:block;font-family:var(--f-num);font-weight:700;font-size:15px;letter-spacing:.2px;direction:ltr;text-align:left}
+.brand small{display:block;font-size:12px;opacity:.75;font-family:var(--f-num);direction:ltr;text-align:left;line-height:1.3}
+.iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);text-decoration:none;color:#fff}
+.iconbtn svg{width:20px;height:20px;fill:currentColor}
+.hello{position:relative;margin-top:18px}
+.hello h1{font-family:var(--f-display);font-size:28px;line-height:1.25;font-weight:800;letter-spacing:-.5px}
+.hello p{font-size:14px;opacity:.85;max-width:34ch}
+.pagehead{position:relative;margin-top:14px;display:flex;align-items:center;gap:10px}
+.pagehead h1{font-family:var(--f-display);font-size:26px;line-height:1.25;font-weight:800}
+.pagehead p{font-size:13px;opacity:.8}
+
+/* ---------- content panel ---------- */
+main{position:relative;margin-top:-44px}
+.view{display:flex;flex-direction:column;gap:14px}
+.view[hidden]{display:none}
+.panel{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.sec-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-inline:2px}
+.sec-title h2{font-size:16px;font-weight:700}
+.sec-title a{font-size:13px;color:var(--brand-2);text-decoration:none;font-weight:600}
+.muted{color:var(--muted);font-size:13.5px}
+
+/* rate widget */
+.rate-hero{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rate-hero .lbl{font-size:12.5px;color:var(--muted)}
+.rate-hero .big{white-space:nowrap;font-family:var(--f-num);font-weight:800;font-size:24px;letter-spacing:-.5px;direction:ltr;line-height:1.2}
+.rate-hero .big small{font-size:14px;font-weight:600;color:var(--muted);margin-inline-start:4px}
+.pillbtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand-fg);font-weight:700;font-size:13px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+
+/* feature grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feat{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:16px 14px;text-decoration:none;display:flex;flex-direction:column;gap:10px;min-width:0;transition:transform .15s ease}
+.feat:hover{transform:translateY(-2px)}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.ico svg{width:22px;height:22px}
+.ico.g{background:var(--brand-soft)} .ico.g svg{fill:var(--brand-fg)}
+.ico.r{background:var(--red-soft)} .ico.r svg{fill:var(--red)}
+.ico.y{background:var(--gold-soft)} .ico.y svg{fill:var(--gold)}
+.feat b{display:block;font-size:15.5px;font-weight:700;line-height:1.5}
+.feat span{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* subscribe banner */
+.yt{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px;text-decoration:none}
+.yt .play{width:48px;height:34px;border-radius:10px;background:#ff0033;display:grid;place-items:center}
+.yt .play svg{width:16px;height:16px;fill:#fff}
+.yt > div:not(.play){flex:1;min-width:0}
+.yt b{display:block;font-weight:700}
+.yt small{display:block;color:var(--muted);font-size:12.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:0;cursor:pointer;
+  background:var(--brand-2);color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 16px rgba(14,107,92,.25)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn.red{background:var(--red);box-shadow:0 6px 16px rgba(200,16,46,.22)}
+.btn.soft{background:var(--surface-2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.block{width:100%}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13px;border-radius:12px}
+
+/* video player */
+.player{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vid-head h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+/* visa call-to-action */
+.visa-cta{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--red),#8f0b20);color:#fff;border-radius:20px;padding:16px;text-decoration:none;box-shadow:var(--shadow)}
+.visa-cta .vi{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.visa-cta .vi svg{width:26px;height:26px;fill:#fff}
+.visa-cta > div:not(.vi){flex:1;min-width:0}
+.visa-cta b{display:block;font-size:17px;line-height:1.6}
+.visa-cta small{display:block;font-size:12.5px;opacity:.9;line-height:1.6}
+.visa-cta .chev{fill:#fff}
+.visa-cta.c-green{background:linear-gradient(135deg,#0e6b5c,#0a4a40)}
+.visa-cta.c-gold{background:linear-gradient(135deg,#c9973a,#946b1c)}
+.visa-cta.c-teal{background:linear-gradient(135deg,#1f7a8c,#145463)}
+.visa-cta.c-plum{background:linear-gradient(135deg,#7a3e8c,#522a60)}
+.visa-cta.c-yt{background:linear-gradient(135deg,#ff1a3d,#c20024)}
+.visa-cta.c-red2{background:linear-gradient(135deg,#a3182d,#6e0f1e)}
+.visa-cta .vi{width:56px;height:56px;border-radius:16px}
+.visa-cta .vi svg{width:30px;height:30px}
+.visa-cta{min-height:84px}
+.visa-cta .num{direction:ltr;unicode-bidi:isolate}
+/* latest videos */
+.vlist{display:flex;flex-direction:column}
+.vrow{display:flex;gap:12px;align-items:center;padding:10px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:0}
+.vrow img{flex:none;width:116px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--surface-2)}
+.vrow span{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.7;direction:auto;unicode-bidi:plaintext;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* playlists */
+.pl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pl{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:14px;text-decoration:none;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pl:last-child:nth-child(odd){grid-column:1/-1}
+.pl .th{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--surface-2)}
+.pl.has-th .ico{display:none}
+.pl .ico{width:40px;height:40px;border-radius:12px}
+.pl b{font-size:15px;line-height:1.5}
+.pl small{color:var(--muted);font-size:12px;line-height:1.5}
+/* list rows */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:12px 2px;text-decoration:none;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li > div:not(.ico){flex:1;min-width:0}
+.li b{display:block;font-weight:700;font-size:15px;line-height:1.6}
+.li small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
+.chev{width:18px;height:18px;fill:var(--muted);transform:scaleX(-1)}
+
+/* calculator */
+.conv{display:flex;flex-direction:column;gap:6px;position:relative}
+.box{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.box label{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.box .flag{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-num);font-weight:700;color:var(--ink);font-size:13px}
+.box .flag i{width:18px;height:12px;border-radius:2px;display:inline-block}
+.f-om{background:linear-gradient(90deg,#c8102e 0 30%,transparent 30%),linear-gradient(180deg,#fff 0 33%,#c8102e 33% 66%,#2e8b57 66%)}
+.f-pk{background:linear-gradient(90deg,#fff 0 25%,#01411c 25%)}
+.box input{width:100%;border:0;background:transparent;color:var(--ink);font-family:var(--f-num);font-size:30px;font-weight:800;letter-spacing:-.5px;padding:2px 0;direction:ltr;text-align:left;outline:none}
+.swap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:4px solid var(--surface);background:var(--brand-2);display:grid;place-items:center;cursor:pointer;z-index:2}
+.swap svg{width:18px;height:18px;fill:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px;font-family:var(--f-num);font-weight:600;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--brand-2)}
+.rateedit{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--gold-soft);border-radius:14px;padding:10px 14px;font-size:13px}
+.rateedit input{width:90px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-family:var(--f-num);font-weight:700;font-size:15px;padding:6px 10px;direction:ltr;text-align:center}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;counter-reset:s;position:relative}
+.steps li{position:relative;display:flex;gap:14px;counter-increment:s;padding-bottom:14px;font-size:14.5px;line-height:1.8}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand-2);color:#fff;font-family:var(--f-num);font-weight:700;font-size:13px;display:grid;place-items:center;position:relative;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--line)}
+.alert{display:flex;gap:10px;align-items:flex-start;background:var(--red-soft);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.8}
+.alert svg{width:18px;height:18px;fill:var(--red);margin-top:4px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:13px;color:var(--muted);font-weight:600}
+.inp{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px;padding:10px 14px}
+.inp:focus{border-color:var(--brand-2);outline:none}
+textarea.inp{min-height:130px;resize:vertical}
+.toast{font-size:13px;color:var(--brand-2);font-weight:600;min-height:1.2em}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:4px 14px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+
+/* accordion */
+details{border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 0;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary .ico{width:36px;height:36px;border-radius:11px}
+summary .ico svg{width:18px;height:18px}
+summary span:not(.ico){flex:1}
+summary .ico{flex:none}
+summary .chev{transition:transform .2s}
+details[open] summary .chev{transform:scaleX(-1) rotate(-90deg)}
+details .body{padding:0 0 14px 48px;font-size:14px;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+details ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}
+
+/* tab bar */
+.tabbar{position:fixed;inset:auto 0 0 0;z-index:20;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px);pointer-events:none}
+.tabbar .wrap{pointer-events:auto;background:var(--surface);border-radius:22px;box-shadow:0 10px 30px rgba(11,40,35,.18);border:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);padding:6px}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:16px;text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.4}
+.tabbar svg{width:22px;height:22px;fill:currentColor}
+.tabbar a[aria-current="page"]{background:var(--brand-soft);color:var(--brand-fg)}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding-top:8px}
+@media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:rise .28s ease-out}@keyframes rise{from{transform:translateY(8px)}to{transform:none}}}
+@media (prefers-reduced-motion:reduce){.feat{transition:none}}
+</style>
+</head>
+<body>
+
+
+<header class="band">
+  <div class="wrap gut">
+    <div class="topbar">
+      <div class="brand">
+        <div class="mark"><div><i></i><span>TWU</span></div></div>
+        <div><b>Tech With Urdu</b><small>@techwithurdu</small></div>
+      </div>
+      <a class="iconbtn" href="https://www.youtube.com/@techwithurdu?sub_confirmation=1" target="_blank" rel="noopener" aria-label="YouTube channel">
+        <svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8a2.5 2.5 0 0 0 2.4 2zm7-6V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>
+      </a>
+    </div>
+    <div class="hello" id="hd-home">
+      <h1>Every Oman update, in Urdu</h1>
+      <p>Visa, jobs, laws and daily information in one place</p>
+    </div>
+    <div class="pagehead" id="hd-page" hidden>
+      <div><h1 id="pt"></h1><p id="ps"></p></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap gut">
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <a class="visa-cta" href="#visa">
+    <div class="vi"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5zM9.5 17.2l-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z"/></svg></div>
+    <div><b>Oman Visa Check</b><small>Check your visa status on the official ROP site</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+  </a>
+
+  <div class="panel">
+    <div class="vid-head"><h2><span class="live-dot"></span>Our latest videos</h2><a class="pillbtn" href="#videos">See all</a></div>
+    <div class="vlist" id="latest5" aria-live="polite"><p class="muted">Loading videos...</p></div>
+  </div>
+
+  <div class="sec-title"><h2>Playlists</h2><a href="https://www.youtube.com/@techwithurdu/playlists" target="_blank" rel="noopener">All</a></div>
+  <div class="pl-grid" id="playlists"></div>
+
+  <a class="visa-cta c-green" href="#calc">
+    <div class="vi"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3 1.4-1.4L20.8 8l-5.4 5.4L14 12l3-3H7zm10 10H7l3 3-1.4 1.4L3.2 16l5.4-5.4L10 12l-3 3h10z"/></svg></div>
+    <div><b>Rial ⇄ Rupee</b><small><span class="num">1 OMR = <span id="homeRate">722</span> PKR</span> · Calculate</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+  </a>
+  <a class="visa-cta c-gold" href="#videos">
+    <div class="vi"><svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 3.5v7l6-3.5z"/></svg></div>
+    <div><b>Videos</b><small>By topic</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+  </a>
+  <a class="visa-cta c-teal" href="#info">
+    <div class="vi"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg></div>
+    <div><b>Guide</b><small>Visa and labour rules</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+  </a>
+  <a class="visa-cta c-plum" href="#contact">
+    <div class="vi"><svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2z"/></svg></div>
+    <div><b>Ask a question</b><small>Get an answer in a coming video</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+  </a>
+  <a class="visa-cta c-yt" href="https://www.youtube.com/@techwithurdu?sub_confirmation=1" target="_blank" rel="noopener">
+    <div class="vi"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div><b>Subscribe to the channel</b><small>Be the first to know about new videos</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+  </a>
+
+  <div class="sec-title"><h2>Official sources</h2></div>
+  <a class="visa-cta c-red2" href="https://evisa.rop.gov.om" target="_blank" rel="noopener">
+    <div class="vi"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/></svg></div>
+    <div><b>Royal Oman Police eVisa</b><small><span class="num">evisa.rop.gov.om</span></small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+  </a>
+  <a class="visa-cta c-green" href="https://www.rop.gov.om" target="_blank" rel="noopener">
+    <div class="vi"><svg viewBox="0 0 24 24"><path d="M12 3 2 8v2h20V8zM4 12v6h3v-6zm6.5 0v6h3v-6zM17 12v6h3v-6zM2 20v2h20v-2z"/></svg></div>
+    <div><b>Royal Oman Police</b><small><span class="num">rop.gov.om</span></small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+  </a>
+  <a class="visa-cta c-gold" href="https://www.mol.gov.om" target="_blank" rel="noopener">
+    <div class="vi"><svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2zm0 3h4V6h-4z"/></svg></div>
+    <div><b>Ministry of Labour</b><small><span class="num">mol.gov.om</span></small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+  </a>
+
+  <p class="foot">Tech With Urdu · Oman updates in Urdu · <a href="privacy.html">Privacy Policy</a></p>
+</section>
+
+<!-- VIDEOS -->
+<section class="view" id="v-videos" hidden>
+  <div class="panel">
+    <div class="vid-head"><h2><span class="live-dot"></span>Latest videos</h2></div>
+    <div class="player"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UURXz1gb9m-6W08Oednow5VQ&amp;rel=0" title="Latest videos from Tech With Urdu" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  </div>
+  <div class="sec-title"><h2>By topic</h2></div>
+  <div class="panel" style="padding-block:6px"><div class="list" id="cats"></div></div>
+  <a class="btn red block" href="https://www.youtube.com/@techwithurdu/videos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>See all videos</a>
+</section>
+
+<!-- VISA -->
+<section class="view" id="v-visa" hidden>
+  <div class="panel">
+    <h2 style="font-size:17px">How to check your status</h2>
+    <ol class="steps">
+      <li>Open the official Royal Oman Police eVisa website with the button below.</li>
+      <li>Choose "Track Application" or "Find Visa Application".</li>
+      <li>Enter your application number and passport number.</li>
+      <li>Your status will appear. If approved, download the visa PDF from the same page.</li>
+    </ol>
+    <a class="btn block" href="https://evisa.rop.gov.om" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3zM5 5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6H5z"/></svg>Open the ROP eVisa website</a>
+  </div>
+
+  <div class="panel">
+    <h2 style="font-size:17px">Your application number</h2>
+    <p class="muted">Save it here so you do not have to look for it again. It stays only on your phone.</p>
+    <div class="field">
+      <label for="appno">Application number</label>
+      <input class="inp num" id="appno" autocomplete="off" placeholder="1234567890" style="text-align:left">
+    </div>
+    <button class="btn soft" id="copyApp" type="button">Copy number</button>
+    <div class="toast" id="appToast" aria-live="polite"></div>
+  </div>
+
+  <div class="alert">
+    <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z"/></svg>
+    <p>Checking your status is free. Use only <span class="num">evisa.rop.gov.om</span> and never pay an agent for this. Residence visa renewal is usually handled by your company (sponsor).</p>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="view" id="v-calc" hidden>
+  <div class="panel">
+    <div class="conv">
+      <div class="box">
+        <label for="a"><span id="la">You send</span><span class="flag"><i id="fa" class="f-om"></i><span id="ca">OMR</span></span></label>
+        <input id="a" type="text" inputmode="decimal" value="150">
+      </div>
+      <button class="swap" id="swap" type="button" aria-label="Swap currencies"><svg viewBox="0 0 24 24"><path d="M7 3 3 7l4 4V8h7V6H7zm10 10v3h-7v2h7v3l4-4z"/></svg></button>
+      <div class="box">
+        <label for="b"><span id="lb">They receive</span><span class="flag"><i id="fb" class="f-pk"></i><span id="cb">PKR</span></span></label>
+        <input id="b" type="text" inputmode="decimal">
+      </div>
+    </div>
+    <div class="chips" id="quick"></div>
+  </div>
+  <div class="rateedit">
+    <label for="rate">Rate: <span class="num">1 OMR =</span></label>
+    <span><input id="rate" type="text" inputmode="decimal" value="722"> <span class="num">PKR</span></span>
+  </div>
+  <p class="muted" style="padding-inline:4px">This rate is approximate. Before sending money, check today's rate with your bank or exchange and correct it above.</p>
+</section>
+
+<!-- INFO -->
+<section class="view" id="v-info" hidden>
+  <div class="panel" style="padding-block:4px">
+    <details open>
+      <summary><span class="ico g"><svg viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm6 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm-5 12h10v-1c0-2-3.3-3-5-3s-5 1-5 3z"/></svg></span><span>Visa types</span><svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></summary>
+      <div class="body"><ul>
+        <li><b>Work visa:</b> Issued only on the request and responsibility of the employer.</li>
+        <li><b>Visit / tourist eVisa:</b> Apply online on the ROP website. Working on it is not allowed.</li>
+        <li><b>Family visa:</b> A resident employee can bring family. See the conditions on the ROP website.</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary><span class="ico y"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h5v2H8z"/></svg></span><span>Documents</span><svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></summary>
+      <div class="body"><ul>
+        <li>Your passport should be valid for at least six months.</li>
+        <li>Keep copies of your visa, resident card and contract on your phone and on paper.</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary><span class="ico g"><svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2zm0 3h4V6h-4z"/></svg></span><span>Labour issues and complaints</span><svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></summary>
+      <div class="body"><p>For problems with salary, contract or leave, contact the Ministry of Labour in Oman.</p>
+        <a class="btn soft sm" href="https://www.mol.gov.om" target="_blank" rel="noopener">mol.gov.om</a></div>
+    </details>
+    <details>
+      <summary><span class="ico r"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z"/></svg></span><span>Stay alert</span><svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></summary>
+      <div class="body"><ul>
+        <li>Avoid agents who ask for money for a "guaranteed visa".</li>
+        <li>Do government work only on a <span class="num">.gov.om</span> website.</li>
+      </ul></div>
+    </details>
+  </div>
+  <p class="muted" style="padding-inline:4px">This is general guidance. Rules change, so check the official source before you decide.</p>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="v-contact" hidden>
+  <div class="panel">
+    <div class="field">
+      <label>Topic</label>
+      <div class="seg" id="seg">
+        <button type="button" aria-pressed="true">Visa</button><button type="button" aria-pressed="false">Jobs / Labour</button><button type="button" aria-pressed="false">Oman news</button><button type="button" aria-pressed="false">Video idea</button>
+      </div>
+    </div>
+    <div class="field"><label for="nm">Your name (optional)</label><input class="inp" id="nm" autocomplete="name"></div>
+    <div class="field"><label for="msg">Your question</label><textarea class="inp" id="msg" placeholder="Write here..."></textarea></div>
+    <button class="btn block" id="copyMsg" type="button"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></svg>Copy question</button>
+    <a class="btn red block" href="https://www.youtube.com/@techwithurdu/videos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Comment on YouTube</a>
+    <div class="toast" id="msgToast" aria-live="polite"></div>
+  </div>
+</section>
+
+</main>
+
+<nav class="tabbar gut" aria-label="Menu">
+  <div class="wrap">
+    <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>Home</a>
+    <a href="#videos" data-v="videos"><svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 3.5v7l6-3.5z"/></svg>Videos</a>
+    <a href="#visa" data-v="visa"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3.5 15.2 6.4-6.4-1.4-1.4-5 5-1.6-1.6-1.4 1.4z"/></svg>Visa</a>
+    <a href="#calc" data-v="calc"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3 1.4-1.4L20.8 8l-5.4 5.4L14 12l3-3H7zm10 10H7l3 3-1.4 1.4L3.2 16l5.4-5.4L10 12l-3 3h10z"/></svg>Currency</a>
+    <a href="#contact" data-v="contact"><svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2z"/></svg>Ask</a>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var titles={
+    videos:["Videos","Pick a topic to open its videos on YouTube"],
+    visa:["Oman Visa Check","Check your status on the Royal Oman Police site"],
+    calc:["Rial ⇄ Rupee","Quick salary and money calculation"],
+    info:["Guide","Essential visa and labour information"],
+    contact:["Ask a question","Your question answered in a coming video"]
+  };
+  var views=["home","videos","visa","calc","info","contact"];
+  function show(){
+    var h=(location.hash||"").replace("#","");
+    if(views.indexOf(h)<0) h="home";
+    views.forEach(function(v){document.getElementById("v-"+v).hidden=(v!==h);});
+    document.getElementById("hd-home").hidden=(h!=="home");
+    document.getElementById("hd-page").hidden=(h==="home");
+    if(titles[h]){document.getElementById("pt").textContent=titles[h][0];document.getElementById("ps").textContent=titles[h][1];}
+    document.querySelectorAll(".tabbar a").forEach(function(a){
+      if(a.dataset.v===h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show); show();
+
+
+  // ---- latest 5 videos (auto-updates from the channel feed) ----
+  var CHANNEL_ID="UCRXz1gb9m-6W08Oednow5VQ";
+  var box5=document.getElementById("latest5");
+  function dec(t){var x=document.createElement("textarea");x.innerHTML=t;return x.value;}
+  function draw5(items){
+    box5.innerHTML="";
+    items.slice(0,5).forEach(function(it){
+      var m=(it.link||"").match(/[?&]v=([\w-]{11})/); if(!m) return;
+      var a=document.createElement("a"); a.className="vrow"; a.target="_blank"; a.rel="noopener";
+      a.href="https://www.youtube.com/watch?v="+m[1];
+      a.innerHTML='<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+m[1]+'/mqdefault.jpg"><span></span>';
+      a.querySelector("span").textContent=dec(it.title||"");
+      box5.appendChild(a);
+    });
+    return box5.children.length>0;
+  }
+  function fallback5(){
+    box5.innerHTML='<div class="player"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UU'+CHANNEL_ID.slice(2)+'&rel=0" title="Tech With Urdu" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+  }
+  try{var c=JSON.parse(localStorage.getItem("twu-v5")||"null"); if(c&&c.length) draw5(c);}catch(e){}
+  var ctl=new AbortController(); var tm=setTimeout(function(){ctl.abort()},8000);
+  fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id="+CHANNEL_ID),{signal:ctl.signal})
+    .then(function(r){return r.json()}).then(function(j){clearTimeout(tm);
+      if(j&&j.items&&j.items.length&&draw5(j.items)){try{localStorage.setItem("twu-v5",JSON.stringify(j.items.slice(0,5).map(function(i){return{title:i.title,link:i.link}})))}catch(e){}}
+      else if(!box5.querySelector(".vrow")) fallback5();})
+    .catch(function(){if(!box5.querySelector(".vrow")) fallback5();});
+
+  // ---- playlists: put each playlist ID (starts with PL) here ----
+  var PLAYLISTS=[
+    {t:"Oman News",d:"Latest news from Oman",id:"PLxROmZaUEX1jMXhN04rhCJVHhH33evZIe",c:"g"},
+    {t:"Oman Visa",d:"Visa videos",id:"PLxROmZaUEX1jKXBYddcccQQ8BpnNQsr2p",c:"r"},
+    {t:"Bank Muscat",d:"How to use the app",id:"PLxROmZaUEX1gUVQBO3gbPCpQQHio7Jsq-",c:"y"},
+    {t:"Ministry of Labour",d:"Labour information",id:"PLxROmZaUEX1hrenJ48l5B_yHgUGuU2ZZa",c:"g"},
+    {t:"Muscat Airport",d:"Airport information",id:"PLxROmZaUEX1izyBh77aTBQ9frz6103axf",c:"r"}
+  ];
+  var plBox=document.getElementById("playlists");
+  var thumbs={}; try{thumbs=JSON.parse(localStorage.getItem("twu-pl")||"{}")}catch(e){}
+  function setThumb(card,vid){
+    var im=card.querySelector(".th"); if(!vid||!im) return;
+    im.src="https://i.ytimg.com/vi/"+vid+"/mqdefault.jpg"; im.hidden=false; card.classList.add("has-th");
+  }
+  PLAYLISTS.forEach(function(p){
+    var a=document.createElement("a"); a.className="pl"; a.target="_blank"; a.rel="noopener";
+    a.href=p.id?"https://www.youtube.com/playlist?list="+encodeURIComponent(p.id):"https://www.youtube.com/@techwithurdu/playlists";
+    a.innerHTML='<img class="th" alt="" hidden><span class="ico '+p.c+'"><svg viewBox="0 0 24 24"><path d="M3 6h12v2H3zm0 4h12v2H3zm0 4h8v2H3zm14-4v8l6-4z"/></svg></span><b></b><small></small>';
+    a.querySelector("b").textContent=p.t; a.querySelector("small").textContent=p.d; plBox.appendChild(a);
+    var c=thumbs[p.id]; if(c&&c.v) setThumb(a,c.v);
+    if(p.id && !(c&&c.v&&Date.now()-c.t<86400000)){
+      fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://www.youtube.com/feeds/videos.xml?playlist_id="+p.id))
+        .then(function(r){return r.json()}).then(function(j){
+          var m=j&&j.items&&j.items[0]&&(j.items[0].link||"").match(/[?&]v=([\w-]{11})/);
+          if(m){setThumb(a,m[1]);thumbs[p.id]={v:m[1],t:Date.now()};try{localStorage.setItem("twu-pl",JSON.stringify(thumbs))}catch(e){}}
+        }).catch(function(){});
+    }
+  });
+
+  var chev='<svg class="chev" viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>';
+  var cats=[
+    ["Latest news from Oman","Oman news","Government announcements and key updates","r"],
+    ["Visa updates","visa","Work, visit and family visas","g"],
+    ["Jobs and labour rules","labour","Salary, contracts, rights","y"],
+    ["ROP and government services","ROP","How to use online services","g"],
+    ["Tech tips","tech","Mobile, apps and online work","r"]
+  ];
+  var box=document.getElementById("cats");
+  cats.forEach(function(c){
+    var a=document.createElement("a"); a.className="li"; a.target="_blank"; a.rel="noopener";
+    a.href="https://www.youtube.com/@techwithurdu/search?query="+encodeURIComponent(c[1]);
+    a.innerHTML='<span class="ico '+c[3]+'"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><div><b></b><small></small></div>'+chev;
+    a.querySelector("b").textContent=c[0]; a.querySelector("small").textContent=c[2];
+    box.appendChild(a);
+  });
+
+  // calculator
+  var a=document.getElementById("a"), b=document.getElementById("b"), rate=document.getElementById("rate");
+  var flipped=false;
+  function n(v){v=String(v).replace(/,/g,"").replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)});var x=parseFloat(v);return isFinite(x)?x:NaN;}
+  function fmt(x,dec){return isNaN(x)?"":x.toLocaleString("en-US",{maximumFractionDigits:dec});}
+  function r(){var x=n(rate.value);return x>0?x:NaN;}
+  function fromA(){var x=n(a.value),k=r(); b.value=(isNaN(x)||isNaN(k))?"":(flipped?fmt(x/k,3):fmt(x*k,0));}
+  function fromB(){var x=n(b.value),k=r(); a.value=(isNaN(x)||isNaN(k))?"":(flipped?fmt(x*k,0):fmt(x/k,3));}
+  function syncHome(){document.getElementById("homeRate").textContent=isNaN(r())?"—":fmt(r(),2);}
+  a.addEventListener("input",fromA); b.addEventListener("input",fromB);
+  try{var sr=localStorage.getItem("twu-rate"); if(sr) rate.value=sr;}catch(e){}
+  rate.addEventListener("input",function(){fromA();syncHome();try{localStorage.setItem("twu-rate",rate.value)}catch(e){}});
+  function labels(){
+    document.getElementById("ca").textContent=flipped?"PKR":"OMR";
+    document.getElementById("cb").textContent=flipped?"OMR":"PKR";
+    document.getElementById("fa").className=flipped?"f-pk":"f-om";
+    document.getElementById("fb").className=flipped?"f-om":"f-pk";
+    var q=document.getElementById("quick"); q.innerHTML="";
+    (flipped?[10000,50000,100000,200000]:[100,150,250,500]).forEach(function(v){
+      var c=document.createElement("button"); c.type="button"; c.className="chip"; c.textContent=fmt(v,0)+(flipped?" PKR":" OMR");
+      c.onclick=function(){a.value=fmt(v,0);fromA();}; q.appendChild(c);
+    });
+  }
+  document.getElementById("swap").onclick=function(){flipped=!flipped;var t=b.value;labels();a.value=t;fromA();};
+  labels(); fromA(); syncHome();
+
+  function copy(text,el,toast,ok){
+    var t=document.getElementById(toast);
+    function fallback(){el.focus();if(el.select)el.select();t.textContent="Text selected. Now copy it.";}
+    try{navigator.clipboard.writeText(text).then(function(){t.textContent=ok;},fallback);}catch(e){fallback();}
+  }
+
+  var app=document.getElementById("appno");
+  try{var s=localStorage.getItem("twu-app"); if(s) app.value=s;}catch(e){}
+  app.addEventListener("input",function(){try{localStorage.setItem("twu-app",app.value)}catch(e){}});
+  document.getElementById("copyApp").onclick=function(){
+    if(!app.value.trim()){document.getElementById("appToast").textContent="Enter the application number first.";return;}
+    copy(app.value.trim(),app,"appToast","Number copied. Now paste it on the ROP website.");
+  };
+
+  var topic="Visa";
+  document.querySelectorAll("#seg button").forEach(function(btn){
+    btn.onclick=function(){document.querySelectorAll("#seg button").forEach(function(x){x.setAttribute("aria-pressed","false")});btn.setAttribute("aria-pressed","true");topic=btn.textContent;};
+  });
+  var msg=document.getElementById("msg");
+  try{var d=localStorage.getItem("twu-draft"); if(d) msg.value=d;}catch(e){}
+  msg.addEventListener("input",function(){try{localStorage.setItem("twu-draft",msg.value)}catch(e){}});
+  document.getElementById("copyMsg").onclick=function(){
+    if(!msg.value.trim()){document.getElementById("msgToast").textContent="Write your question first.";return;}
+    var nm=document.getElementById("nm").value.trim();
+    copy("["+topic+"] "+msg.value.trim()+(nm?" — "+nm:""),msg,"msgToast","Copied. Now paste it as a comment on YouTube.");
+  };
+})();
+</script>
+
+
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+</script>
+</body>
+</html>
